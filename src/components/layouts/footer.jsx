@@ -80,7 +80,7 @@ export default function Footer() {
                         <ul>
                             {item.description.map((link, j) => (
                                 <li key={j} className="h-7.5 flex items-center">
-                                    <a href={link.ref}>{link.subtitle}</a>
+                                    <a href={link.ref} className="hover:text-poupa">{link.subtitle}</a>
                                 </li>
                             ))}
                         </ul>
@@ -95,7 +95,7 @@ export default function Footer() {
             </div>
             <p className="text-[13px] text-footer pb-6">2024 © Todos os Direitos reservados | Poupacred | Rua Desbravador Ceará, 465 | Presidente Prudente - SP</p>
             <div className="mt-12 flex justify-between">
-                <img src={logoVermelha} alt="" />
+                <a href="https://poupacred.com.br/"><img src={logoVermelha} alt="" /></a>
                 <div className="flex gap-10 text-[18px] text-poupa">
                     <a href="https://poupacred.com.br/politica-de-privacidade" className="hover:underline">Privacidade</a>
                     <a href="https://poupacred.com.br/correspondentes" className="hover:underline">Bancos Parceiros</a>

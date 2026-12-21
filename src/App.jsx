@@ -9,9 +9,9 @@ export default function App(){
     <>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/1" element={<Indicacao />} />
-        <Route path="/2" element={<Presente />} />
-        <Route path="/3" element={<Calculadora />} />
+        <Route path="/calc-1" element={<Indicacao />} />
+        <Route path="/calc-2" element={<Presente />} />
+        <Route path="/calc-3" element={<Calculadora />} />
       </Routes>
     </>
   )
