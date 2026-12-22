@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import Header from "../components/layouts/header"
 import Footer from "../components/layouts/footer"
 import Hero from "../components/layouts/hero"
+import { concluirEtapa } from "../utils/progresso"
 import { LuReceipt, LuWallet, LuTreePalm, LuClock } from "react-icons/lu";
 
 const presentes = [
@@ -64,6 +65,7 @@ function CardPresente({ titulo, descricao, Icone, path }) {
     return (
         <Link
             to={path}
+            onClick={() => concluirEtapa(2)}
             className={`${base} border-poupa shadow-xl hover:cursor-pointer hover:scale-[1.02] duration-100`}
         >
             {conteudo}

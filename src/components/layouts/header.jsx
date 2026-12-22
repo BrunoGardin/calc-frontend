@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom"
 import logoBranca from "../../assets/logo-branco.svg"
+import { podeAcessar } from "../../utils/progresso"
 
 const navItems = [
     { id: 1, label: "Indicação", path: "/calc-1" },
@@ -10,6 +11,7 @@ const navItems = [
 export default function Header() {
     const { pathname } = useLocation();
     // Etapa atual: 1, 2 ou 3. Em qualquer outra rota (ex.: Home) vale 0, e nada fica clicável.
+    // Nas etapas, fica clicável todo passo já liberado nesta sessão (ver utils/progresso).
     const etapaAtual = navItems.find((item) => item.path === pathname)?.id ?? 0;
 
     return(
@@ -35,7 +37,7 @@ export default function Header() {
                             {i < navItems.length - 1 && (
                                 <span className={`absolute top-5 left-[calc(50%+2rem)] right-[calc(-50%+2rem)] h-px bg-white ${item.id < etapaAtual ? "" : "opacity-40"}`}></span>
                             )}
-                            {item.id <= etapaAtual ? (
+                            {etapaAtual > 0 && podeAcessar(item.id) ? (
                                 <NavLink
                                     to={item.path}
                                     className={({ isActive }) =>

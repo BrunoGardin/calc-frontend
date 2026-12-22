@@ -3,8 +3,7 @@ import { Link } from "react-router-dom"
 import Header from "../components/layouts/header"
 import Footer from "../components/layouts/footer"
 import Hero from "../components/layouts/hero"
-import mauricio from "../assets/Mauricio.png"
-import { LuBanknote, LuHouse, LuReceipt, LuTriangleAlert, LuLightbulb } from "react-icons/lu";
+import { LuBanknote, LuHouse, LuReceipt, LuTriangleAlert, LuLightbulb, LuShieldCheck } from "react-icons/lu";
 import {
     ENTRA, FIXAS, ANO,
     valoresIniciais, calcular, brl, formatarValor, limparEntrada,
@@ -181,11 +180,9 @@ export default function Calculadora(){
                         </div>
                     </Secao>
 
-                    <div className="shadow-xl rounded-2xl px-5 pt-5 bg-stroke-poupa flex gap-4 items-end overflow-hidden print:hidden">
-                        <img src={mauricio} alt="Mauricio, da Turma Canal Digital" className="h-36 w-auto" />
-                        <p className="self-center pb-5">
-                            Os valores ficam só no seu computador. A Poupacred não recebe nada do que você digita aqui.
-                        </p>
+                    <div className="flex justify-center items-center gap-2 text-gray-400 print:hidden">
+                        <LuShieldCheck />
+                        <p>Os valores ficam só no seu computador. A Poupacred não recebe nada do que você digita aqui.</p>
                     </div>
 
                     <Secao Icone={LuTriangleAlert} titulo="Antes de decidir">

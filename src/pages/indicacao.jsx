@@ -4,6 +4,7 @@ import Hero from "../components/layouts/hero"
 import { useId, useState } from "react"
 import { LuUserRound } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
+import { concluirEtapa } from "../utils/progresso";
 
 const TOTAL_AMIGOS = 3;
 
@@ -51,6 +52,7 @@ export default function Indicacao(){
         e.preventDefault();
         setTentouEnviar(true);
         if (!formularioValido) return;
+        concluirEtapa(1);
         navigate("/calc-2");
     }
 
