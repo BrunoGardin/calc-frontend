@@ -1,18 +1,36 @@
 import { Link } from "react-router-dom"
 import Header from "../components/layouts/header"
 import Footer from "../components/layouts/footer"
+import Hero from "../components/layouts/hero"
 import { LuUsersRound,LuGift,LuCalculator,LuShieldCheck,LuClock,LuTrophy } from "react-icons/lu";
+
+const vantagens = [
+    { Icone: LuGift, texto: "100% Gratuito" },
+    { Icone: LuClock, texto: "Rápido e fácil" },
+    { Icone: LuShieldCheck, texto: "Sem compromisso" },
+];
 
 export default function Home(){
     return(
         <main>
             <Header />
 
-            <div className="h-auto pt-23.5 pb-10 px-[319.5px] font-display grid grid-cols-2 row-auto gap-6">
-                <div className="mt-10 h-auto shadow-xl rounded-2xl p-5 inset-shadow-card col-span-2">
-                    <p className="font-bold">Bem-vindo ao CLT Clube de Benefícios!</p>
-                    <p>Indique amigos e tenha acesso gratuito a ferramentas que ajudam você a organizar suas contas e planejar sua vida financeira. Veja como é fácil participar!</p>
-                </div>
+            <Hero
+                etiqueta="CLT Clube de Benefícios"
+                titulo="Bem-vindo ao CLT Clube de Benefícios!"
+                descricao="Indique amigos e tenha acesso gratuito a ferramentas que ajudam você a organizar suas contas e planejar sua vida financeira. Veja como é fácil participar!"
+            >
+                <ul className="flex flex-wrap gap-3 mt-6">
+                    {vantagens.map(({ Icone, texto }) => (
+                        <li key={texto} className="flex items-center gap-2 bg-white/15 border border-white/40 rounded-full px-4 py-2 text-sm font-bold">
+                            <Icone className="w-4 h-4" />
+                            {texto}
+                        </li>
+                    ))}
+                </ul>
+            </Hero>
+
+            <div className="h-auto pt-10 pb-10 px-[319.5px] font-display grid grid-cols-2 row-auto gap-6">
                 <div className="h-auto shadow-xl rounded-2xl p-5 inset-shadow-card flex gap-4 items-center">
                     <div className="h-24 w-24 self-center flex items-center justify-center bg-stroke-poupa rounded-2xl">
                         <LuUsersRound className="w-24 h-18 text-poupa"/>

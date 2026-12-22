@@ -13,7 +13,7 @@ export default function Header() {
     const etapaAtual = navItems.find((item) => item.path === pathname)?.id ?? 0;
 
     return(
-        <div className="flex w-full fixed bg-linear-to-l from-gradient-inicio to-gradient-fim py-3.25 px-[319.5px] items-center justify-between">
+        <div className="flex w-full fixed top-0 z-50 bg-linear-to-l from-gradient-inicio to-gradient-fim py-3.25 px-[319.5px] items-center justify-between">
             <a
                 href="https://poupacred.com.br/"
                 className="flex"
